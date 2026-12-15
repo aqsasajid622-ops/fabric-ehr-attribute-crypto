@@ -29,6 +29,108 @@ Everything is JavaScript. The project lives in **[ehr-system/](ehr-system/)**; s
 [ehr-system/README.md](ehr-system/README.md) for the architecture, the cryptography and
 how to run it.
 
+
+## 📊 Evaluation Metrics and Experimental Results
+
+The proposed privacy-preserving framework for blockchain-enabled healthcare IoT devices is evaluated in terms of computational efficiency, storage overhead, scalability, authentication performance, and security capabilities.
+
+### 1. Evaluation Metrics
+
+| No. | Evaluation Metric | Mathematical Formula | Unit | Objective |
+|:---:|---|---|:---:|:---:|
+| 01 | Encryption Time (ET) | $ET = \frac{\sum \Delta t_{enc}}{n}$ | ms | Minimize |
+| 02 | Decryption Time (DT) | $DT = \frac{\sum \Delta t_{dec}}{n}$ | ms | Minimize |
+| 03 | Header Size (HS) | $HS = \text{len}(\text{header})$ | Bytes | Minimize |
+| 04 | Envelope Size (ES) | $ES = HS + CS + JS$ | Bytes | Minimize |
+| 05 | Storage Overhead (SO) | $SO = \frac{ES-PS}{PS}\times100$ | % | Minimize |
+| 06 | Re-keying Time (RT) | $RT = \frac{\sum \Delta t_{rekey}}{n}$ | ms | Minimize |
+| 07 | Keys Re-wrapped (KR) | $KR_{ABE}=0,\ KR_{PKI}=r+1$ | Count | Minimize |
+| 08 | Policy Complexity (PC) | $PC = \lvert A \rvert$ | Attributes | Evaluate scalability |
+| 09 | Verification Time (VT) | $VT = \frac{\sum \Delta t_{verify}}{n}$ | ms | Minimize |
+| 10 | Authentication Latency (AL) | $AL=T_{ch}+T_{prove}+T_{verify}$ | ms | Minimize |
+| 11 | Token Size (TS) | $TS=\text{len}(\text{token})$ | Bytes | Minimize |
+| 12 | Security Capability (SC) | $SC \in \{0,1\}$ | Boolean | Maximize |
+
+### 2. Experimental Configuration
+
+| Parameter | Configuration |
+|---|---|
+| Processor | Intel Core i7-9750H |
+| RAM | 31.9 GB |
+| Runtime Environment | Node.js 24.18.0 |
+| Blockchain Framework | Hyperledger Fabric 2.5 |
+| Database | CouchDB 3.4.2 |
+| Distributed Storage | IPFS 0.43 |
+| Authorized Readers | 1–32 |
+| EHR Payload Size | 1–1,024 KB |
+| Policy Attributes | 1–10 |
+| Aggregated Signatures | 10–10,000 |
+| Experimental Repetitions | 11 |
+| Statistical Reporting | Median and 95th Percentile |
+
+### 3. Encryption Performance Comparison
+
+| Evaluation Metric | MA-ABE | Hybrid PKI | Best Performer |
+|---|---:|---:|---|
+| Encryption Time (1 Reader) | ~97–100 ms | **0.407 ms** | Hybrid PKI |
+| Encryption Time (32 Readers) | ~97–100 ms | **9.658 ms** | Hybrid PKI |
+| Header Size (1 Reader) | 3,239 B | **301 B** | Hybrid PKI |
+| Header Size (16 Readers) | **3,239 B** | 3,937 B | MA-ABE |
+| Header Size (32 Readers) | **3,239 B** | 7,825 B | MA-ABE |
+| Keys Re-wrapped (Adding a Reader to 32) | **0** | 33 | MA-ABE |
+| Header Size Growth with Readership | **Constant** | Linear | MA-ABE |
+
+> MA-ABE encryption times represent the approximate range across all tested reader counts.
+
+### 4. Authentication Performance Comparison
+
+| Evaluation Metric | ABSA | PKI-ECDSA |
+|---|---:|---:|
+| Authentication Token Size (10 Credentials) | **63 B** | 2,341 B |
+| Verification Time (10–10,000 Signatures) | 53.16–73.77 ms | N/R |
+| Pairing Operations | 2 | N/A |
+| Aggregate Signature Size | 48 B | N/A |
+
+### 5. Key Experimental Findings
+
+| Performance Indicator | Result |
+|---|---|
+| MA-ABE Encryption Latency | 97–100 ms |
+| Constant MA-ABE Header Size | 3,239 Bytes |
+| First Reported Storage Crossover | 16 Readers |
+| Header Size Reduction at 32 Readers | **58.61%** |
+| Authentication Token Size Reduction | **97.31%** |
+| Key Re-wrapping Reduction | **100%** |
+| ABSA Verification Time | 53.16–73.77 ms |
+| ABSA Pairing Operations | 2 |
+| Maximum Signatures Evaluated | 10,000 |
+
+### 6. Comparative Analysis
+
+| Cryptographic Technique | Primary Advantage | Recommended Application |
+|---|---|---|
+| MA-ABE | Constant header size and zero key re-wrapping | Dynamic clinical access |
+| Hybrid PKI | Low encryption latency | Small and fixed reader groups |
+| Shared AES | Simple symmetric encryption | Shared-key environments |
+| ABSA | Compact authentication tokens | Scalable authentication |
+| Homomorphic Encryption | Privacy-preserving computation | Private healthcare analytics |
+
+### 7. Conclusion
+
+The experimental results demonstrate that MA-ABE provides significant storage and key-management advantages for dynamic healthcare environments. Hybrid PKI achieves lower encryption latency across the tested reader counts, while ABSA provides compact authentication tokens and near-constant verification performance across large signature workloads.
+
+---
+
+**Notes**
+
+- **N/R** — Numerical result not reported in the presentation.
+- **N/A** — Not applicable.
+- Percentage reductions are calculated from the reported experimental results.
+- Lower execution time and storage consumption indicate better resource efficiency.
+
+
+
+
 ## Layout
 
 | Path | What it is |
