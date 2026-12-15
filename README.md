@@ -30,7 +30,7 @@ Everything is JavaScript. The project lives in **[ehr-system/](ehr-system/)**; s
 how to run it.
 
 
-## 📊 Evaluation Metrics and Experimental Results
+## Evaluation Metrics and Experimental Results
 
 The proposed privacy-preserving framework for blockchain-enabled healthcare IoT devices is evaluated in terms of computational efficiency, storage overhead, scalability, authentication performance, and security capabilities.
 
@@ -118,15 +118,6 @@ The proposed privacy-preserving framework for blockchain-enabled healthcare IoT 
 ### 7. Conclusion
 
 The experimental results demonstrate that MA-ABE provides significant storage and key-management advantages for dynamic healthcare environments. Hybrid PKI achieves lower encryption latency across the tested reader counts, while ABSA provides compact authentication tokens and near-constant verification performance across large signature workloads.
-
----
-
-**Notes**
-
-- **N/R** — Numerical result not reported in the presentation.
-- **N/A** — Not applicable.
-- Percentage reductions are calculated from the reported experimental results.
-- Lower execution time and storage consumption indicate better resource efficiency.
 
 
 
