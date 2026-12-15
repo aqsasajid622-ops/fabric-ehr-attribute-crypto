@@ -1,0 +1,15 @@
+# Fig. 16 - Transaction latency vs send rate, by endorsement policy
+# NOT MEASURED ON THIS SYSTEM - transcribed for comparison from:
+# Guo, Li, Nejad and Shen, "A Hybrid Blockchain-Edge Architecture for Electronic Health
+# Record Management with Attribute-based Cryptographic Mechanisms", IEEE TNSM 2022.
+# APPROXIMATE, read off the plot. The paper states 1-of-any holds near 0.5 s below
+# 30 tps while the others climb steadily.
+send_rate_tps,one_of_any_s,two_of_any_s,three_of_any_s
+5,0.47,0.62,1.19
+10,0.48,0.86,1.45
+15,0.49,1.02,1.72
+20,0.5,1.22,2.05
+25,0.51,1.42,2.36
+30,0.52,1.61,2.68
+35,0.54,1.85,3.01
+40,0.56,2.08,3.48

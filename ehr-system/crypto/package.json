@@ -1,0 +1,18 @@
+{
+    "name": "@ehr/crypto",
+    "version": "1.0.0",
+    "type": "module",
+    "description": "MA-ABE, ABSA and Paillier homomorphic encryption for the EHR system, in pure JavaScript",
+    "main": "index.js",
+    "engines": {
+        "node": ">=20"
+    },
+    "scripts": {
+        "test": "node --test test/"
+    },
+    "dependencies": {
+        "@noble/curves": "1.9.0",
+        "paillier-bigint": "3.4.3"
+    },
+    "license": "Apache-2.0"
+}

@@ -1,0 +1,12 @@
+# Fig. 11 - Paillier key generation vs modulus size
+# NOT MEASURED ON THIS SYSTEM - transcribed for comparison from:
+# Guo, Li, Nejad and Shen, "A Hybrid Blockchain-Edge Architecture for Electronic Health
+# Record Management with Attribute-based Cryptographic Mechanisms", IEEE TNSM 2022.
+# Exact values, quoted in Section VII-B. The paper's prose reads "1071 bits for
+# 2048 ms", which is a transposition: the figure plots ~1071 ms at 2048 bits.
+modulus_bits,keygen_ms
+128,5
+256,13
+512,34
+1024,161
+2048,1071

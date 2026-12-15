@@ -1,0 +1,14 @@
+# MA-ABE cost against the number of attributes in an all-AND access policy.
+# Measured on this machine. Both curves are expected to grow linearly, because
+# every row of the LSSS matrix contributes a pairing.
+attributes,encrypt_ms,decrypt_ms,header_bytes
+1,43.448,17.55,1633
+2,86.641,32.72,3243
+3,138.517,50.236,4853
+4,171.649,62.449,6463
+5,197.608,86.771,8073
+6,224.856,105.253,9683
+7,284.065,109.526,11293
+8,315.196,143.252,12903
+9,336.498,143.152,14513
+10,402.083,170.938,16123

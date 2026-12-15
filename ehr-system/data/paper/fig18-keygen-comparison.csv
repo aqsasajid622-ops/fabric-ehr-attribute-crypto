@@ -1,0 +1,12 @@
+# Fig. 18 - MA-ABE key generation vs number of attributes, three schemes
+# NOT MEASURED ON THIS SYSTEM - transcribed for comparison from:
+# Guo, Li, Nejad and Shen, "A Hybrid Blockchain-Edge Architecture for Electronic Health
+# Record Management with Attribute-based Cryptographic Mechanisms", IEEE TNSM 2022.
+# The 10-attribute column is exact (47 ms for this paper and ABMS-EHR, 55 ms for
+# SHDPCPC-ABE, Section VII-F). The rest are approximate, read off the bar chart.
+attributes,proposed_scheme_ms,shdpcpc_abe_ms,abms_ehr_ms
+2,9.6,10.2,9.3
+4,19.1,25,18.6
+6,27.9,33.6,27.7
+8,38,43.8,37.4
+10,47,55,47

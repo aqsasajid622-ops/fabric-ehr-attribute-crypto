@@ -1,0 +1,27 @@
+{
+    "name": "@ehr/api",
+    "version": "1.0.0",
+    "type": "module",
+    "description": "REST API linking the EHR frontend to Hyperledger Fabric, IPFS and CouchDB",
+    "main": "src/server.js",
+    "engines": {
+        "node": ">=20"
+    },
+    "scripts": {
+        "start": "node src/server.js",
+        "dev": "node --watch src/server.js"
+    },
+    "dependencies": {
+        "@ehr/crypto": "1.0.0",
+        "@grpc/grpc-js": "^1.14.0",
+        "@hyperledger/fabric-gateway": "^1.10.0",
+        "dotenv": "^16.4.5",
+        "express": "^4.21.2",
+        "fabric-ca-client": "^2.2.20",
+        "fabric-network": "^2.2.20",
+        "kubo-rpc-client": "^5.0.2",
+        "multer": "^1.4.5-lts.1",
+        "nano": "^10.1.4"
+    },
+    "license": "Apache-2.0"
+}

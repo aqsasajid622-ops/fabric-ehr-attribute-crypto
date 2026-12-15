@@ -1,0 +1,9 @@
+# Paillier key generation against modulus size.
+# Measured on this machine. Median of five runs: prime search makes single
+# samples very noisy. Expect steep growth with the modulus.
+modulus_bits,keygen_ms
+256,910.802
+512,409.465
+1024,956.324
+2048,777.686
+3072,2444.396

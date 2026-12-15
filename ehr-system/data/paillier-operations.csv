@@ -1,0 +1,13 @@
+# Paillier operations against the number of encrypted readings, 2048-bit modulus.
+# Measured on this machine. encrypt_one_ms and decrypt_result_ms are per
+# operation and should stay flat; sum_all_ms grows with the number of terms but
+# stays far cheaper than a single encryption.
+readings,encrypt_one_ms,sum_all_ms,decrypt_result_ms
+1,58.993,0.019,54.31
+2,62.96,0.031,57.096
+4,55.8,0.066,54.829
+8,61.922,0.171,60.444
+16,55.202,0.323,53.097
+32,55.452,0.654,55.452
+64,56.511,1.299,52.446
+128,55.893,2.715,53.867

@@ -1,0 +1,11 @@
+# Fig. 12 - Paillier operations vs text input size
+# NOT MEASURED ON THIS SYSTEM - transcribed for comparison from:
+# Guo, Li, Nejad and Shen, "A Hybrid Blockchain-Edge Architecture for Electronic Health
+# Record Management with Attribute-based Cryptographic Mechanisms", IEEE TNSM 2022.
+# The 2^12 column is exact (226 / 230 / 223 ms, Section VII-B). The 2^8 and 2^16
+# columns are approximate: the paper states the times are constant across input
+# size and the figure shows them level.
+text_input_size,encrypted_addition_ms,encrypted_multiplication_ms,decryption_ms
+2^8,227,229,211
+2^12,226,230,223
+2^16,225,233,227

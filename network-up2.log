@@ -1,0 +1,78 @@
+[0;34mUsing docker and docker-compose[0m
+[0;34mCreating channel 'mychannel'.[0m
+[0;34mIf network is not up, starting nodes with CLI timeout of '5' tries and CLI delay of '3' seconds and using database 'couchdb [0m
+[0;34mBringing up network[0m
+[0;34mLOCAL_VERSION=v2.5.16[0m
+[0;34mDOCKER_IMAGE_VERSION=v2.5.16[0m
+[0;34mCA_LOCAL_VERSION=v1.5.17[0m
+[0;34mCA_DOCKER_IMAGE_VERSION=v1.5.17[0m
+time="2026-09-05T10:27:10-07:00" level=warning msg="Found orphan containers (ca_org1, ca_org2, ca_orderer) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Container peer0.org2.example.com Creating 
+ Container peer0.org1.example.com Creating 
+ Container peer0.org1.example.com Created 
+ Container peer0.org2.example.com Created 
+ Container couchdb0 Starting 
+ Container orderer.example.com Starting 
+ Container couchdb1 Starting 
+ Container couchdb0 Started 
+ Container peer0.org1.example.com Starting 
+ Container couchdb1 Started 
+ Container peer0.org2.example.com Starting 
+ Container orderer.example.com Started 
+ Container peer0.org1.example.com Started 
+ Container peer0.org2.example.com Started 
+CONTAINER ID   IMAGE                               COMMAND                  CREATED              STATUS                       PORTS                                                                                                                                   NAMES
+a1678d3c3352   hyperledger/fabric-peer:latest      "peer node start"        2 seconds ago        Up Less than a second        0.0.0.0:9051->9051/tcp, [::]:9051->9051/tcp, 0.0.0.0:9445->9445/tcp, [::]:9445->9445/tcp                                                peer0.org2.example.com
+7a2d33868298   hyperledger/fabric-peer:latest      "peer node start"        2 seconds ago        Up Less than a second        0.0.0.0:7051->7051/tcp, [::]:7051->7051/tcp, 0.0.0.0:9444->9444/tcp, [::]:9444->9444/tcp                                                peer0.org1.example.com
+378677a699db   couchdb:3.4.2                       "tini -- /docker-ent…"   About a minute ago   Up 1 second                  0.0.0.0:5984->5984/tcp, [::]:5984->5984/tcp                                                                                             couchdb0
+9055a8b27aab   hyperledger/fabric-orderer:latest   "orderer"                About a minute ago   Up 1 second                  0.0.0.0:7050->7050/tcp, [::]:7050->7050/tcp, 0.0.0.0:7053->7053/tcp, [::]:7053->7053/tcp, 0.0.0.0:9443->9443/tcp, [::]:9443->9443/tcp   orderer.example.com
+6f1ef283cdf7   couchdb:3.4.2                       "tini -- /docker-ent…"   About a minute ago   Up 1 second                  0.0.0.0:7984->5984/tcp, [::]:7984->5984/tcp                                                                                             couchdb1
+51bafd73ed15   hyperledger/fabric-ca:latest        "sh -c 'fabric-ca-se…"   About a minute ago   Up About a minute            0.0.0.0:7054->7054/tcp, [::]:7054->7054/tcp, 0.0.0.0:17054->17054/tcp, [::]:17054->17054/tcp                                            ca_org1
+692a4ab2d23f   hyperledger/fabric-ca:latest        "sh -c 'fabric-ca-se…"   About a minute ago   Up About a minute            0.0.0.0:8054->8054/tcp, [::]:8054->8054/tcp, 0.0.0.0:18054->18054/tcp, [::]:18054->18054/tcp                                            ca_org2
+253da206eb95   hyperledger/fabric-ca:latest        "sh -c 'fabric-ca-se…"   About a minute ago   Up About a minute            0.0.0.0:9054->9054/tcp, [::]:9054->9054/tcp, 0.0.0.0:19054->19054/tcp, [::]:19054->19054/tcp                                            ca_orderer
+9aec62bbae72   ehr-system/api:1.0.0                "docker-entrypoint.s…"   32 minutes ago       Up 32 minutes (healthy)      0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp                                                                                             ehr-api-preview
+1767d752b68b   couchdb:3.4.2                       "tini -- /docker-ent…"   About an hour ago    Up About an hour (healthy)   0.0.0.0:6984->5984/tcp, [::]:6984->5984/tcp                                                                                             ehr-couchdb
+[0;34mUsing docker and docker-compose[0m
+[0;34mGenerating channel genesis block 'mychannel.block'[0m
+[0;34mUsing organization 1[0m
+/e/Blockchain/fabric-samples/bin/configtxgen
++ '[' 0 -eq 1 ']'
++ configtxgen -profile ChannelUsingRaft -outputBlock ./channel-artifacts/mychannel.block -channelID mychannel
+[34m2026-09-05 10:27:12.839 PDT 0001 INFO[0m [common.tools.configtxgen] [34;1mmain[0m -> Loading configuration
+[31m2026-09-05 10:27:12.841 PDT 0002 ERRO[0m [viperutil] [31;1mReadInConfig[0m -> Unable to open the config file: 
+[35m2026-09-05 10:27:12.841 PDT 0003 PANI[0m [common.tools.configtxgen.localconfig] [35;1mLoad[0m -> Error reading configuration: open : The system cannot find the file specified.
+[35m2026-09-05 10:27:12.863 PDT 0004 PANI[0m [common.tools.configtxgen] [35;1mfunc1[0m -> Error reading configuration: open : The system cannot find the file specified.
+panic: Error reading configuration: open : The system cannot find the file specified. [recovered]
+	panic: Error reading configuration: open : The system cannot find the file specified.
+
+goroutine 1 [running]:
+go.uber.org/zap/zapcore.CheckWriteAction.OnWrite(0x0?, 0x104?, {0x0?, 0x0?, 0x2f19cc71c540?})
+	/home/runner/work/fabric/fabric/vendor/go.uber.org/zap/zapcore/entry.go:196 +0x54
+go.uber.org/zap/zapcore.(*CheckedEntry).Write(0x2f19cc654d00, {0x0, 0x0, 0x0})
+	/home/runner/work/fabric/fabric/vendor/go.uber.org/zap/zapcore/entry.go:262 +0x26e
+go.uber.org/zap.(*SugaredLogger).log(0x2f19cc7020e8, 0x4, {0x0?, 0x2f19cc654a90?}, {0x2f19cca9b928?, 0x4e?, 0x0?}, {0x0, 0x0, 0x0})
+	/home/runner/work/fabric/fabric/vendor/go.uber.org/zap/sugar.go:355 +0xec
+go.uber.org/zap.(*SugaredLogger).Panic(...)
+	/home/runner/work/fabric/fabric/vendor/go.uber.org/zap/sugar.go:180
+github.com/hyperledger/fabric/common/flogging.(*FabricLogger).Panic(0x2f19cc7020f0, {0x2f19cca9b9a0?, 0x7ff66454d5fa?, 0x16?})
+	/home/runner/work/fabric/fabric/common/flogging/zap.go:73 +0x85
+main.main.func1()
+	/home/runner/work/fabric/fabric/cmd/configtxgen/main.go:260 +0x1b2
+panic({0x7ff6643de6e0?, 0x2f19cca765d0?})
+	/opt/hostedtoolcache/go/1.26.4/x64/src/runtime/panic.go:860 +0x13a
+go.uber.org/zap/zapcore.CheckWriteAction.OnWrite(0x0?, 0xee?, {0x0?, 0x0?, 0x2f19cc71c840?})
+	/home/runner/work/fabric/fabric/vendor/go.uber.org/zap/zapcore/entry.go:196 +0x54
+go.uber.org/zap/zapcore.(*CheckedEntry).Write(0x2f19cc654c30, {0x0, 0x0, 0x0})
+	/home/runner/work/fabric/fabric/vendor/go.uber.org/zap/zapcore/entry.go:262 +0x26e
+go.uber.org/zap.(*SugaredLogger).log(0x2f19cc702308, 0x4, {0x7ff664556ce7?, 0x7ff664d1a420?}, {0x2f19cca9bd70?, 0x108?, 0x7ff664732c1b?}, {0x0, 0x0, 0x0})
+	/home/runner/work/fabric/fabric/vendor/go.uber.org/zap/sugar.go:355 +0xec
+go.uber.org/zap.(*SugaredLogger).Panicf(...)
+	/home/runner/work/fabric/fabric/vendor/go.uber.org/zap/sugar.go:229
+github.com/hyperledger/fabric/common/flogging.(*FabricLogger).Panicf(...)
+	/home/runner/work/fabric/fabric/common/flogging/zap.go:74
+github.com/hyperledger/fabric/internal/configtxgen/genesisconfig.Load({0x2f19cc6340f0, 0x10}, {0x0, 0x0, 0x7ff66454f900?})
+	/home/runner/work/fabric/fabric/internal/configtxgen/genesisconfig/config.go:238 +0x1b1
+main.main()
+	/home/runner/work/fabric/fabric/cmd/configtxgen/main.go:278 +0x7f0
++ res=2
+[0;31mFailed to generate channel configuration transaction...[0m

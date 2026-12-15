@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>EHR on Hyperledger Fabric</title>
+        <link rel="stylesheet" href="css/styles.css" />
+        <link
+            rel="icon"
+            href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔐</text></svg>"
+        />
+    </head>
+    <body>
+        <header class="topbar">
+            <div class="brand">
+                <span class="brand-mark">EHR</span>
+                <div>
+                    <h1>Attribute-based EHR on Hyperledger Fabric</h1>
+                    <p class="subtitle">
+                        MA-ABE encryption &middot; IPFS off-chain storage &middot; ABSA authentication
+                        &middot; Paillier computation
+                    </p>
+                </div>
+            </div>
+            <div class="health" id="health" title="Component status">
+                <span class="dot" data-component="fabric">Fabric</span>
+                <span class="dot" data-component="ipfs">IPFS</span>
+                <span class="dot" data-component="couchdb">CouchDB</span>
+            </div>
+        </header>
+
+        <nav class="tabs" id="tabs">
+            <button class="tab is-active" data-tab="register">1 &middot; Registration</button>
+            <button class="tab" data-tab="encrypt">2 &middot; Encryption</button>
+            <button class="tab" data-tab="decrypt">3 &middot; Decryption</button>
+            <button class="tab" data-tab="compute">4 &middot; HE Compute</button>
+            <button class="tab" data-tab="audit">5 &middot; Audit Log</button>
+            <button class="tab" data-tab="results">6 &middot; Results</button>
+        </nav>
+
+        <main>
+            <!-- ============================ REGISTRATION ============================ -->
+            <section class="panel is-active" id="panel-register">
+                <div class="panel-head">
+                    <h2>Register an identity</h2>
+                    <p>
+                        Enrols an X.509 identity with the organisation's Fabric CA, issues MA-ABE
+                        decryption keys and ABSA signing keys from each owning authority, and
+                        publishes the attributes and ABSA public keys on the ledger.
+                    </p>
+                </div>
+
+                <div class="grid">
+                    <form class="card" id="register-form">
+                        <h3>New user</h3>
+
+                        <label>
+                            User ID
+                            <input name="userId" required placeholder="doctor.alice" autocomplete="off" />
+                        </label>
+
+                        <div class="row">
+                            <label>
+                                Role
+                                <select name="role" id="register-role"></select>
+                            </label>
+                            <label>
+                                Organisation
+                                <select name="orgId">
+                                    <option value="1">Org1 &mdash; peer0.org1</option>
+                                    <option value="2">Org2 &mdash; peer0.org2</option>
+                                </select>
+                            </label>
+                        </div>
+
+                        <fieldset>
+                            <legend>Attributes</legend>
+                            <p class="hint">
+                                Each attribute is issued by the authority after the <code>@</code>.
+                                A patient additionally receives an ownership attribute so they can
+                                always open their own records.
+                            </p>
+                            <div class="chips" id="register-attributes"></div>
+                        </fieldset>
+
+                        <button type="submit" class="primary">Register &amp; enrol</button>
+                    </form>
+
+                    <div class="card" id="register-output">
+                        <h3>Result</h3>
+                        <p class="placeholder">Register a user to see the enrolment and ledger entry.</p>
+                    </div>
+                </div>
+
+                <div class="card wide">
+                    <h3>Registered identities</h3>
+                    <div id="register-list" class="table-wrap"></div>
+                </div>
+            </section>
+
+            <!-- ============================= ENCRYPTION ============================= -->
+            <section class="panel" id="panel-encrypt">
+                <div class="panel-head">
+                    <h2>Encrypt and publish a record</h2>
+                    <p>
+                        A fresh AES-256 key is encapsulated under the access policy with MA-ABE, the
+                        record is sealed with AES-256-GCM, the envelope goes to IPFS, and only the
+                        CID, the policy and the envelope hash are written to the ledger.
+                    </p>
+                </div>
+
+                <div class="grid">
+                    <form class="card" id="encrypt-form">
+                        <h3>Record</h3>
+
+                        <div class="row">
+                            <label>
+                                Patient
+                                <select name="patientId" id="encrypt-patient"></select>
+                            </label>
+                            <label>
+                                Uploaded by
+                                <select name="uploadedBy" id="encrypt-uploader"></select>
+                            </label>
+                        </div>
+
+                        <div class="row">
+                            <label>
+                                Title
+                                <input name="title" placeholder="Cardiology consultation" />
+                            </label>
+                            <label>
+                                Type
+                                <select name="recordType">
+                                    <option value="clinical-note">Clinical note</option>
+                                    <option value="lab-result">Lab result</option>
+                                    <option value="imaging">Imaging</option>
+                                    <option value="prescription">Prescription</option>
+                                </select>
+                            </label>
+                        </div>
+
+                        <label>
+                            Content
+                            <textarea name="content" rows="7" id="encrypt-content"></textarea>
+                        </label>
+
+                        <label>
+                            &hellip;or upload a file
+                            <input type="file" name="file" id="encrypt-file" />
+                        </label>
+
+                        <fieldset>
+                            <legend>Access policy</legend>
+                            <p class="hint">
+                                Pick the attributes a reader must hold. The patient is always added
+                                as an alternative, so ownership survives any clinical clause.
+                            </p>
+                            <div class="chips" id="encrypt-attributes"></div>
+                            <div class="row">
+                                <label class="inline">
+                                    Combine with
+                                    <select id="encrypt-combinator">
+                                        <option value="AND">AND &mdash; all required</option>
+                                        <option value="OR">OR &mdash; any one</option>
+                                    </select>
+                                </label>
+                            </div>
+                            <label>
+                                Policy expression
+                                <textarea name="policy" rows="3" id="encrypt-policy"></textarea>
+                            </label>
+                        </fieldset>
+
+                        <button type="submit" class="primary">Encrypt &amp; publish</button>
+                    </form>
+
+                    <div class="card" id="encrypt-output">
+                        <h3>Result</h3>
+                        <p class="placeholder">Publish a record to see the CID, policy and timings.</p>
+                    </div>
+                </div>
+
+                <div class="card wide">
+                    <h3>Published records</h3>
+                    <div id="encrypt-list" class="table-wrap"></div>
+                </div>
+            </section>
+
+            <!-- ============================= DECRYPTION ============================= -->
+            <section class="panel" id="panel-decrypt">
+                <div class="panel-head">
+                    <h2>Authenticate and decrypt</h2>
+                    <p>
+                        Three explicit steps. The server mints a challenge bound to this record; the
+                        wallet signs it once per attribute and aggregates the signatures into a
+                        single 48-byte group element; the server verifies it with two pairings, then
+                        attempts MA-ABE decryption. Both outcomes are written to the ledger.
+                    </p>
+                </div>
+
+                <div class="grid">
+                    <form class="card" id="decrypt-form">
+                        <h3>Request</h3>
+
+                        <div class="row">
+                            <label>
+                                Acting as
+                                <select name="userId" id="decrypt-user"></select>
+                            </label>
+                            <label>
+                                Record
+                                <select name="recordId" id="decrypt-record"></select>
+                            </label>
+                        </div>
+
+                        <fieldset>
+                            <legend>Attributes to present</legend>
+                            <p class="hint">
+                                Signing with more attributes costs more to sign and nothing extra to
+                                verify &mdash; that is the aggregation result.
+                            </p>
+                            <div class="chips" id="decrypt-attributes"></div>
+                        </fieldset>
+
+                        <div class="steps" id="decrypt-steps">
+                            <div class="step" data-step="challenge">
+                                <span class="step-no">1</span>
+                                <div>
+                                    <strong>Challenge</strong>
+                                    <p>Server mints a single-use nonce bound to this record</p>
+                                </div>
+                            </div>
+                            <div class="step" data-step="sign">
+                                <span class="step-no">2</span>
+                                <div>
+                                    <strong>Sign &amp; aggregate</strong>
+                                    <p>Wallet signs per attribute, then sums into one signature</p>
+                                </div>
+                            </div>
+                            <div class="step" data-step="verify">
+                                <span class="step-no">3</span>
+                                <div>
+                                    <strong>Verify &amp; decrypt</strong>
+                                    <p>Two pairings, then MA-ABE against the policy</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="primary">Run access request</button>
+                    </form>
+
+                    <div class="card" id="decrypt-output">
+                        <h3>Result</h3>
+                        <p class="placeholder">
+                            Run a request to see the aggregate signature, verification time and
+                            either the record or the denial.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================= HE COMPUTE ============================= -->
+            <section class="panel" id="panel-compute">
+                <div class="panel-head">
+                    <h2>Computation over encrypted readings</h2>
+                    <p>
+                        Paillier is additively homomorphic, so a total or an average can be produced
+                        from ciphertexts alone. The server never holds a plaintext reading; only the
+                        single aggregate is ever decrypted.
+                    </p>
+                </div>
+
+                <div class="grid">
+                    <div class="card">
+                        <h3>1 &middot; Key pair</h3>
+                        <div class="row">
+                            <label>
+                                Key holder
+                                <select id="compute-user"></select>
+                            </label>
+                            <label>
+                                Modulus
+                                <select id="compute-bits">
+                                    <option value="2048" selected>2048 bit</option>
+                                    <option value="1024">1024 bit (fast)</option>
+                                    <option value="3072">3072 bit</option>
+                                </select>
+                            </label>
+                        </div>
+                        <button class="secondary" id="compute-keygen">Generate Paillier keys</button>
+                        <div id="compute-key-output"></div>
+
+                        <h3>2 &middot; Encrypt readings</h3>
+                        <label>
+                            Dataset name
+                            <input id="compute-name" placeholder="Resting heart rate" />
+                        </label>
+                        <label>
+                            Bind to record (optional)
+                            <select id="compute-record"></select>
+                        </label>
+                        <label>
+                            Readings, comma separated
+                            <input id="compute-values" value="72.5, 68, 81.25, 77.75, 69.5" />
+                        </label>
+                        <button class="secondary" id="compute-encrypt">Encrypt &amp; store</button>
+                        <div id="compute-dataset-output"></div>
+                    </div>
+
+                    <div class="card">
+                        <h3>3 &middot; Compute on ciphertext</h3>
+                        <div class="row">
+                            <label>
+                                Dataset
+                                <select id="compute-dataset"></select>
+                            </label>
+                            <label>
+                                Operation
+                                <select id="compute-operation">
+                                    <option value="sum">Sum</option>
+                                    <option value="mean">Mean</option>
+                                </select>
+                            </label>
+                        </div>
+                        <button class="secondary" id="compute-run">Run on encrypted data</button>
+                        <div id="compute-run-output"></div>
+
+                        <h3>4 &middot; Reveal</h3>
+                        <p class="hint">
+                            The only step that touches the private key, and the only value ever
+                            decrypted.
+                        </p>
+                        <button class="primary" id="compute-reveal" disabled>Decrypt the result</button>
+                        <div id="compute-reveal-output"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================== AUDIT LOG ============================= -->
+            <section class="panel" id="panel-audit">
+                <div class="panel-head">
+                    <h2>On-chain audit trail</h2>
+                    <p>
+                        Read from the ledger through CouchDB rich queries in the chaincode, not from
+                        the application's own index &mdash; the trail is not editable by whoever runs
+                        this server.
+                    </p>
+                </div>
+
+                <div class="summary" id="audit-summary"></div>
+
+                <div class="card wide">
+                    <div class="toolbar">
+                        <div class="filters" id="audit-filters">
+                            <button class="chip is-active" data-filter="all">All access</button>
+                            <button class="chip" data-filter="denied">Denied only</button>
+                            <button class="chip" data-filter="auth">Authentication events</button>
+                        </div>
+                        <div class="toolbar-right">
+                            <select id="audit-scope"></select>
+                            <button class="secondary" id="audit-refresh">Refresh</button>
+                        </div>
+                    </div>
+                    <div id="audit-table" class="table-wrap"></div>
+                </div>
+            </section>
+
+            <!-- =============================== RESULTS ============================== -->
+            <section class="panel" id="panel-results">
+                <div class="panel-head">
+                    <h2>Evaluation</h2>
+                    <p>
+                        ABSA verification should stay flat as the signer count rises &mdash; it is
+                        two pairings whatever the count &mdash; while signing rises linearly. That
+                        trade is the reason for aggregating.
+                    </p>
+                </div>
+
+                <div class="card wide">
+                    <h3>Run a benchmark</h3>
+                    <div class="toolbar">
+                        <div class="filters" id="bench-suites">
+                            <button class="chip is-active" data-suite="absa">ABSA</button>
+                            <button class="chip" data-suite="maabe">MA-ABE</button>
+                            <button class="chip" data-suite="envelope">Envelope</button>
+                            <button class="chip" data-suite="paillier">Paillier</button>
+                            <button class="chip" data-suite="ipfs">IPFS</button>
+                            <button class="chip" data-suite="fabric">Fabric</button>
+                        </div>
+                        <div class="toolbar-right">
+                            <button class="primary" id="bench-run">Run benchmark</button>
+                        </div>
+                    </div>
+                    <p class="hint" id="bench-note"></p>
+                </div>
+
+                <div class="card wide">
+                    <h3>Analyse a dataset</h3>
+                    <p class="hint">
+                        Drop a CSV in, or pick one of the generated datasets. The first numeric
+                        column is the independent variable and every other numeric column becomes
+                        a series. Everything below &mdash; the metrics and the chart &mdash; is
+                        computed from the file you load, nothing is pre-baked.
+                    </p>
+
+                    <div class="dropzone" id="csv-drop">
+                        <strong>Drop a CSV here</strong>
+                        <span>or click to choose a file</span>
+                        <input type="file" id="csv-input" accept=".csv,text/csv" hidden />
+                    </div>
+
+                    <p class="hint">
+                        Measured on this machine, from <code>npm run dataset</code>:
+                    </p>
+                    <div class="chips" id="csv-samples"></div>
+
+                    <p class="hint">
+                        Figures from the source paper, from <code>npm run figures</code>.
+                        <strong>None of these were measured here</strong> &mdash; each file states
+                        its provenance and which values are exact rather than read off a plot.
+                    </p>
+                    <div class="chips" id="paper-figures"></div>
+
+                    <div id="csv-summary"></div>
+
+                    <div class="toolbar">
+                        <div class="series-toggles" id="csv-series"></div>
+                        <div class="filters" id="chart-type">
+                            <button class="chip is-active" data-type="auto">Auto</button>
+                            <button class="chip" data-type="line">Line</button>
+                            <button class="chip" data-type="bar">Bar</button>
+                        </div>
+                    </div>
+
+                    <div id="csv-chart"></div>
+                    <div id="csv-metrics" class="table-wrap"></div>
+                </div>
+            </section>
+        </main>
+
+        <div class="toast" id="toast" hidden></div>
+
+        <script type="module" src="js/app.js"></script>
+    </body>
+</html>

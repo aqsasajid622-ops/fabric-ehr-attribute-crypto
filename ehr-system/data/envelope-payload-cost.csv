@@ -1,0 +1,11 @@
+# Hybrid MA-ABE + AES-256-GCM envelope against record size.
+# Measured on this machine. The times should be near flat while envelope_bytes
+# grows with the payload: MA-ABE cost is per record, AES cost is negligible.
+payload_kb,seal_ms,open_ms,envelope_bytes
+1,95.665,37.355,4789
+4,89.032,38.008,8885
+16,95.943,34.168,25269
+64,87.422,34.727,90805
+256,84.615,35.775,352949
+1024,86.893,34.369,1401525
+4096,126.683,51.356,5595829

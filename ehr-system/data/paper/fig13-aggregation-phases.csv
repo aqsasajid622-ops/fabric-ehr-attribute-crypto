@@ -1,0 +1,11 @@
+# Fig. 13 - Signature and verification key aggregation vs number of signatures
+# NOT MEASURED ON THIS SYSTEM - transcribed for comparison from:
+# Guo, Li, Nejad and Shen, "A Hybrid Blockchain-Edge Architecture for Electronic Health
+# Record Management with Attribute-based Cryptographic Mechanisms", IEEE TNSM 2022.
+# APPROXIMATE. Read off a log-scale plot in seconds; converted to ms here. The
+# paper states both phases grow linearly with the signature count.
+signatures,signature_aggregation_ms,verification_key_aggregation_ms
+10,5.5,3.5
+100,55,40
+1000,550,200
+10000,5500,2000

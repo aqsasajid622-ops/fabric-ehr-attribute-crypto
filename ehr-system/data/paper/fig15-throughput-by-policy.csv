@@ -1,0 +1,10 @@
+# Fig. 15 - Minimum, average and maximum throughput at 30 tps
+# NOT MEASURED ON THIS SYSTEM - transcribed for comparison from:
+# Guo, Li, Nejad and Shen, "A Hybrid Blockchain-Edge Architecture for Electronic Health
+# Record Management with Attribute-based Cryptographic Mechanisms", IEEE TNSM 2022.
+# Averages are exact (27.5 / 17.4 / 13 tps, Section VII-D). Minima and maxima are
+# approximate, read off the bar chart.
+endorsement_policy,minimum_tps,average_tps,maximum_tps
+1-of-any,26.4,27.5,29.6
+2-of-any,14.3,17.4,19.4
+3-of-any,12.1,13,13.8

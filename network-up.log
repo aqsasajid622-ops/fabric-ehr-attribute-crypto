@@ -1,0 +1,348 @@
+[0;34mUsing docker and docker-compose[0m
+[0;34mCreating channel 'mychannel'.[0m
+[0;34mIf network is not up, starting nodes with CLI timeout of '5' tries and CLI delay of '3' seconds and using database 'couchdb with crypto from 'Certificate Authorities'[0m
+[0;34mBringing up network[0m
+[0;34mLOCAL_VERSION=v2.5.16[0m
+[0;34mDOCKER_IMAGE_VERSION=v2.5.16[0m
+[0;34mCA_LOCAL_VERSION=v1.5.17[0m
+[0;34mCA_DOCKER_IMAGE_VERSION=v1.5.17[0m
+[0;34mGenerating certificates using Fabric CA[0m
+ Network fabric_test Creating 
+ Network fabric_test Creating 
+ Network fabric_test Created 
+ Network fabric_test Created 
+ Container ca_org2 Creating 
+ Container ca_orderer Creating 
+ Container ca_org1 Creating 
+ Container ca_orderer Created 
+ Container ca_org2 Created 
+ Container ca_org1 Created 
+ Container ca_org1 Starting 
+ Container ca_org2 Starting 
+ Container ca_orderer Starting 
+ Container ca_org1 Started 
+ Container ca_orderer Started 
+ Container ca_org2 Started 
++ fabric-ca-client getcainfo -u https://admin:adminpw@localhost:7054 --caname ca-org1 --tls.certfiles /e/Blockchain/fabric-samples/test-network/organizations/fabric-ca/org1/ca-cert.pem
+2026/09/05 10:25:53 [INFO] Configuration file location: E:\Blockchain\fabric-samples\test-network\organizations\peerOrganizations\org1.example.com\fabric-ca-client-config.yaml
+2026/09/05 10:25:53 [INFO] TLS Enabled
+2026/09/05 10:25:53 [INFO] Stored root CA certificate at E:\Blockchain\fabric-samples\test-network\organizations\peerOrganizations\org1.example.com\msp/cacerts/localhost-7054-ca-org1.pem
+2026/09/05 10:25:53 [INFO] Stored Issuer public key at E:\Blockchain\fabric-samples\test-network\organizations\peerOrganizations\org1.example.com\msp/IssuerPublicKey
+2026/09/05 10:25:53 [INFO] Stored Issuer revocation public key at E:\Blockchain\fabric-samples\test-network\organizations\peerOrganizations\org1.example.com\msp/IssuerRevocationPublicKey
++ res=0
+[0;34mCreating Org1 Identities[0m
+[0;34mEnrolling the CA admin[0m
++ fabric-ca-client enroll -u https://admin:adminpw@localhost:7054 --caname ca-org1 --tls.certfiles /e/Blockchain/fabric-samples/test-network/organizations/fabric-ca/org1/ca-cert.pem
+2026/09/05 10:25:53 [INFO] Created a default configuration file at E:\Blockchain\fabric-samples\test-network\organizations\peerOrganizations\org1.example.com\fabric-ca-client-config.yaml
+2026/09/05 10:25:53 [INFO] TLS Enabled
+2026/09/05 10:25:53 [INFO] generating key: &{A:ecdsa S:256}
+2026/09/05 10:25:53 [INFO] encoded CSR
+2026/09/05 10:25:53 [INFO] Stored client certificate at E:\Blockchain\fabric-samples\test-network\organizations\peerOrganizations\org1.example.com\msp/signcerts/cert.pem
+2026/09/05 10:25:53 [INFO] Stored root CA certificate at E:\Blockchain\fabric-samples\test-network\organizations\peerOrganizations\org1.example.com\msp/cacerts/localhost-7054-ca-org1.pem
+2026/09/05 10:25:53 [INFO] Stored Issuer public key at E:\Blockchain\fabric-samples\test-network\organizations\peerOrganizations\org1.example.com\msp/IssuerPublicKey
+2026/09/05 10:25:53 [INFO] Stored Issuer revocation public key at E:\Blockchain\fabric-samples\test-network\organizations\peerOrganizations\org1.example.com\msp/IssuerRevocationPublicKey
+[0;34mRegistering peer0[0m
++ fabric-ca-client register --caname ca-org1 --id.name peer0 --id.secret peer0pw --id.type peer --tls.certfiles /e/Blockchain/fabric-samples/test-network/organizations/fabric-ca/org1/ca-cert.pem
+2026/09/05 10:25:53 [INFO] Configuration file location: E:\Blockchain\fabric-samples\test-network\organizations\peerOrganizations\org1.example.com\fabric-ca-client-config.yaml
+2026/09/05 10:25:53 [INFO] TLS Enabled
+2026/09/05 10:25:53 [INFO] TLS Enabled
+Password: peer0pw
+[0;34mRegistering user[0m
++ fabric-ca-client register --caname ca-org1 --id.name user1 --id.secret user1pw --id.type client --tls.certfiles /e/Blockchain/fabric-samples/test-network/organizations/fabric-ca/org1/ca-cert.pem
+2026/09/05 10:25:54 [INFO] Configuration file location: E:\Blockchain\fabric-samples\test-network\organizations\peerOrganizations\org1.example.com\fabric-ca-client-config.yaml
+2026/09/05 10:25:54 [INFO] TLS Enabled
+2026/09/05 10:25:54 [INFO] TLS Enabled
+Password: user1pw
+[0;34mRegistering the org admin[0m
++ fabric-ca-client register --caname ca-org1 --id.name org1admin --id.secret org1adminpw --id.type admin --tls.certfiles /e/Blockchain/fabric-samples/test-network/organizations/fabric-ca/org1/ca-cert.pem
+2026/09/05 10:25:54 [INFO] Configuration file location: E:\Blockchain\fabric-samples\test-network\organizations\peerOrganizations\org1.example.com\fabric-ca-client-config.yaml
+2026/09/05 10:25:54 [INFO] TLS Enabled
+2026/09/05 10:25:54 [INFO] TLS Enabled
+Password: org1adminpw
+[0;34mGenerating the peer0 msp[0m
++ fabric-ca-client enroll -u https://peer0:peer0pw@localhost:7054 --caname ca-org1 -M /e/Blockchain/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/peers/peer0.org1.example.com/msp --tls.certfiles /e/Blockchain/fabric-samples/test-network/organizations/fabric-ca/org1/ca-cert.pem
+2026/09/05 10:25:54 [INFO] TLS Enabled
+2026/09/05 10:25:54 [INFO] generating key: &{A:ecdsa S:256}
+2026/09/05 10:25:54 [INFO] encoded CSR
+2026/09/05 10:25:54 [INFO] Stored client certificate at E:/Blockchain/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/peers/peer0.org1.example.com/msp/signcerts/cert.pem
+2026/09/05 10:25:54 [INFO] Stored root CA certificate at E:/Blockchain/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/peers/peer0.org1.example.com/msp/cacerts/localhost-7054-ca-org1.pem
+2026/09/05 10:25:54 [INFO] Stored Issuer public key at E:/Blockchain/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/peers/peer0.org1.example.com/msp/IssuerPublicKey
+2026/09/05 10:25:54 [INFO] Stored Issuer revocation public key at E:/Blockchain/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/peers/peer0.org1.example.com/msp/IssuerRevocationPublicKey
+[0;34mGenerating the peer0-tls certificates, use --csr.hosts to specify Subject Alternative Names[0m
++ fabric-ca-client enroll -u https://peer0:peer0pw@localhost:7054 --caname ca-org1 -M /e/Blockchain/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/peers/peer0.org1.example.com/tls --enrollment.profile tls --csr.hosts peer0.org1.example.com --csr.hosts localhost --tls.certfiles /e/Blockchain/fabric-samples/test-network/organizations/fabric-ca/org1/ca-cert.pem
+2026/09/05 10:25:55 [INFO] TLS Enabled
+2026/09/05 10:25:55 [INFO] generating key: &{A:ecdsa S:256}
+2026/09/05 10:25:55 [INFO] encoded CSR
+2026/09/05 10:25:55 [INFO] Stored client certificate at E:/Blockchain/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/peers/peer0.org1.example.com/tls/signcerts/cert.pem
+2026/09/05 10:25:55 [INFO] Stored TLS root CA certificate at E:/Blockchain/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/peers/peer0.org1.example.com/tls/tlscacerts/tls-localhost-7054-ca-org1.pem
+2026/09/05 10:25:55 [INFO] Stored Issuer public key at E:/Blockchain/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/peers/peer0.org1.example.com/tls/IssuerPublicKey
+2026/09/05 10:25:55 [INFO] Stored Issuer revocation public key at E:/Blockchain/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/peers/peer0.org1.example.com/tls/IssuerRevocationPublicKey
+[0;34mGenerating the user msp[0m
++ fabric-ca-client enroll -u https://user1:user1pw@localhost:7054 --caname ca-org1 -M /e/Blockchain/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/users/User1@org1.example.com/msp --tls.certfiles /e/Blockchain/fabric-samples/test-network/organizations/fabric-ca/org1/ca-cert.pem
+2026/09/05 10:25:55 [INFO] TLS Enabled
+2026/09/05 10:25:55 [INFO] generating key: &{A:ecdsa S:256}
+2026/09/05 10:25:55 [INFO] encoded CSR
+2026/09/05 10:25:55 [INFO] Stored client certificate at E:/Blockchain/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/users/User1@org1.example.com/msp/signcerts/cert.pem
+2026/09/05 10:25:55 [INFO] Stored root CA certificate at E:/Blockchain/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/users/User1@org1.example.com/msp/cacerts/localhost-7054-ca-org1.pem
+2026/09/05 10:25:55 [INFO] Stored Issuer public key at E:/Blockchain/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/users/User1@org1.example.com/msp/IssuerPublicKey
+2026/09/05 10:25:55 [INFO] Stored Issuer revocation public key at E:/Blockchain/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/users/User1@org1.example.com/msp/IssuerRevocationPublicKey
+[0;34mGenerating the org admin msp[0m
++ fabric-ca-client enroll -u https://org1admin:org1adminpw@localhost:7054 --caname ca-org1 -M /e/Blockchain/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/users/Admin@org1.example.com/msp --tls.certfiles /e/Blockchain/fabric-samples/test-network/organizations/fabric-ca/org1/ca-cert.pem
+2026/09/05 10:25:55 [INFO] TLS Enabled
+2026/09/05 10:25:55 [INFO] generating key: &{A:ecdsa S:256}
+2026/09/05 10:25:55 [INFO] encoded CSR
+2026/09/05 10:25:56 [INFO] Stored client certificate at E:/Blockchain/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/users/Admin@org1.example.com/msp/signcerts/cert.pem
+2026/09/05 10:25:56 [INFO] Stored root CA certificate at E:/Blockchain/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/users/Admin@org1.example.com/msp/cacerts/localhost-7054-ca-org1.pem
+2026/09/05 10:25:56 [INFO] Stored Issuer public key at E:/Blockchain/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/users/Admin@org1.example.com/msp/IssuerPublicKey
+2026/09/05 10:25:56 [INFO] Stored Issuer revocation public key at E:/Blockchain/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/users/Admin@org1.example.com/msp/IssuerRevocationPublicKey
+[0;34mCreating Org2 Identities[0m
+[0;34mEnrolling the CA admin[0m
++ fabric-ca-client enroll -u https://admin:adminpw@localhost:8054 --caname ca-org2 --tls.certfiles /e/Blockchain/fabric-samples/test-network/organizations/fabric-ca/org2/ca-cert.pem
+2026/09/05 10:25:56 [INFO] Created a default configuration file at E:\Blockchain\fabric-samples\test-network\organizations\peerOrganizations\org2.example.com\fabric-ca-client-config.yaml
+2026/09/05 10:25:56 [INFO] TLS Enabled
+2026/09/05 10:25:56 [INFO] generating key: &{A:ecdsa S:256}
+2026/09/05 10:25:56 [INFO] encoded CSR
+2026/09/05 10:25:56 [INFO] Stored client certificate at E:\Blockchain\fabric-samples\test-network\organizations\peerOrganizations\org2.example.com\msp/signcerts/cert.pem
+2026/09/05 10:25:56 [INFO] Stored root CA certificate at E:\Blockchain\fabric-samples\test-network\organizations\peerOrganizations\org2.example.com\msp/cacerts/localhost-8054-ca-org2.pem
+2026/09/05 10:25:56 [INFO] Stored Issuer public key at E:\Blockchain\fabric-samples\test-network\organizations\peerOrganizations\org2.example.com\msp/IssuerPublicKey
+2026/09/05 10:25:56 [INFO] Stored Issuer revocation public key at E:\Blockchain\fabric-samples\test-network\organizations\peerOrganizations\org2.example.com\msp/IssuerRevocationPublicKey
+[0;34mRegistering peer0[0m
++ fabric-ca-client register --caname ca-org2 --id.name peer0 --id.secret peer0pw --id.type peer --tls.certfiles /e/Blockchain/fabric-samples/test-network/organizations/fabric-ca/org2/ca-cert.pem
+2026/09/05 10:25:56 [INFO] Configuration file location: E:\Blockchain\fabric-samples\test-network\organizations\peerOrganizations\org2.example.com\fabric-ca-client-config.yaml
+2026/09/05 10:25:56 [INFO] TLS Enabled
+2026/09/05 10:25:56 [INFO] TLS Enabled
+Password: peer0pw
+[0;34mRegistering user[0m
++ fabric-ca-client register --caname ca-org2 --id.name user1 --id.secret user1pw --id.type client --tls.certfiles /e/Blockchain/fabric-samples/test-network/organizations/fabric-ca/org2/ca-cert.pem
+2026/09/05 10:25:57 [INFO] Configuration file location: E:\Blockchain\fabric-samples\test-network\organizations\peerOrganizations\org2.example.com\fabric-ca-client-config.yaml
+2026/09/05 10:25:57 [INFO] TLS Enabled
+2026/09/05 10:25:57 [INFO] TLS Enabled
+Password: user1pw
+[0;34mRegistering the org admin[0m
++ fabric-ca-client register --caname ca-org2 --id.name org2admin --id.secret org2adminpw --id.type admin --tls.certfiles /e/Blockchain/fabric-samples/test-network/organizations/fabric-ca/org2/ca-cert.pem
+2026/09/05 10:25:57 [INFO] Configuration file location: E:\Blockchain\fabric-samples\test-network\organizations\peerOrganizations\org2.example.com\fabric-ca-client-config.yaml
+2026/09/05 10:25:57 [INFO] TLS Enabled
+2026/09/05 10:25:57 [INFO] TLS Enabled
+Password: org2adminpw
+[0;34mGenerating the peer0 msp[0m
++ fabric-ca-client enroll -u https://peer0:peer0pw@localhost:8054 --caname ca-org2 -M /e/Blockchain/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/peers/peer0.org2.example.com/msp --tls.certfiles /e/Blockchain/fabric-samples/test-network/organizations/fabric-ca/org2/ca-cert.pem
+2026/09/05 10:25:57 [INFO] TLS Enabled
+2026/09/05 10:25:57 [INFO] generating key: &{A:ecdsa S:256}
+2026/09/05 10:25:57 [INFO] encoded CSR
+2026/09/05 10:25:57 [INFO] Stored client certificate at E:/Blockchain/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/peers/peer0.org2.example.com/msp/signcerts/cert.pem
+2026/09/05 10:25:57 [INFO] Stored root CA certificate at E:/Blockchain/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/peers/peer0.org2.example.com/msp/cacerts/localhost-8054-ca-org2.pem
+2026/09/05 10:25:57 [INFO] Stored Issuer public key at E:/Blockchain/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/peers/peer0.org2.example.com/msp/IssuerPublicKey
+2026/09/05 10:25:57 [INFO] Stored Issuer revocation public key at E:/Blockchain/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/peers/peer0.org2.example.com/msp/IssuerRevocationPublicKey
+[0;34mGenerating the peer0-tls certificates, use --csr.hosts to specify Subject Alternative Names[0m
++ fabric-ca-client enroll -u https://peer0:peer0pw@localhost:8054 --caname ca-org2 -M /e/Blockchain/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/peers/peer0.org2.example.com/tls --enrollment.profile tls --csr.hosts peer0.org2.example.com --csr.hosts localhost --tls.certfiles /e/Blockchain/fabric-samples/test-network/organizations/fabric-ca/org2/ca-cert.pem
+2026/09/05 10:25:57 [INFO] TLS Enabled
+2026/09/05 10:25:57 [INFO] generating key: &{A:ecdsa S:256}
+2026/09/05 10:25:57 [INFO] encoded CSR
+2026/09/05 10:25:58 [INFO] Stored client certificate at E:/Blockchain/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/peers/peer0.org2.example.com/tls/signcerts/cert.pem
+2026/09/05 10:25:58 [INFO] Stored TLS root CA certificate at E:/Blockchain/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/peers/peer0.org2.example.com/tls/tlscacerts/tls-localhost-8054-ca-org2.pem
+2026/09/05 10:25:58 [INFO] Stored Issuer public key at E:/Blockchain/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/peers/peer0.org2.example.com/tls/IssuerPublicKey
+2026/09/05 10:25:58 [INFO] Stored Issuer revocation public key at E:/Blockchain/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/peers/peer0.org2.example.com/tls/IssuerRevocationPublicKey
+[0;34mGenerating the user msp[0m
++ fabric-ca-client enroll -u https://user1:user1pw@localhost:8054 --caname ca-org2 -M /e/Blockchain/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/users/User1@org2.example.com/msp --tls.certfiles /e/Blockchain/fabric-samples/test-network/organizations/fabric-ca/org2/ca-cert.pem
+2026/09/05 10:25:58 [INFO] TLS Enabled
+2026/09/05 10:25:58 [INFO] generating key: &{A:ecdsa S:256}
+2026/09/05 10:25:58 [INFO] encoded CSR
+2026/09/05 10:25:58 [INFO] Stored client certificate at E:/Blockchain/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/users/User1@org2.example.com/msp/signcerts/cert.pem
+2026/09/05 10:25:58 [INFO] Stored root CA certificate at E:/Blockchain/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/users/User1@org2.example.com/msp/cacerts/localhost-8054-ca-org2.pem
+2026/09/05 10:25:58 [INFO] Stored Issuer public key at E:/Blockchain/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/users/User1@org2.example.com/msp/IssuerPublicKey
+2026/09/05 10:25:58 [INFO] Stored Issuer revocation public key at E:/Blockchain/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/users/User1@org2.example.com/msp/IssuerRevocationPublicKey
+[0;34mGenerating the org admin msp[0m
++ fabric-ca-client enroll -u https://org2admin:org2adminpw@localhost:8054 --caname ca-org2 -M /e/Blockchain/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/users/Admin@org2.example.com/msp --tls.certfiles /e/Blockchain/fabric-samples/test-network/organizations/fabric-ca/org2/ca-cert.pem
+2026/09/05 10:25:58 [INFO] TLS Enabled
+2026/09/05 10:25:58 [INFO] generating key: &{A:ecdsa S:256}
+2026/09/05 10:25:58 [INFO] encoded CSR
+2026/09/05 10:25:58 [INFO] Stored client certificate at E:/Blockchain/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/users/Admin@org2.example.com/msp/signcerts/cert.pem
+2026/09/05 10:25:58 [INFO] Stored root CA certificate at E:/Blockchain/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/users/Admin@org2.example.com/msp/cacerts/localhost-8054-ca-org2.pem
+2026/09/05 10:25:58 [INFO] Stored Issuer public key at E:/Blockchain/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/users/Admin@org2.example.com/msp/IssuerPublicKey
+2026/09/05 10:25:58 [INFO] Stored Issuer revocation public key at E:/Blockchain/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/users/Admin@org2.example.com/msp/IssuerRevocationPublicKey
+[0;34mCreating Orderer Org Identities[0m
+[0;34mEnrolling the CA admin[0m
++ fabric-ca-client enroll -u https://admin:adminpw@localhost:9054 --caname ca-orderer --tls.certfiles /e/Blockchain/fabric-samples/test-network/organizations/fabric-ca/ordererOrg/ca-cert.pem
+2026/09/05 10:25:59 [INFO] Created a default configuration file at E:\Blockchain\fabric-samples\test-network\organizations\ordererOrganizations\example.com\fabric-ca-client-config.yaml
+2026/09/05 10:25:59 [INFO] TLS Enabled
+2026/09/05 10:25:59 [INFO] generating key: &{A:ecdsa S:256}
+2026/09/05 10:25:59 [INFO] encoded CSR
+2026/09/05 10:25:59 [INFO] Stored client certificate at E:\Blockchain\fabric-samples\test-network\organizations\ordererOrganizations\example.com\msp/signcerts/cert.pem
+2026/09/05 10:25:59 [INFO] Stored root CA certificate at E:\Blockchain\fabric-samples\test-network\organizations\ordererOrganizations\example.com\msp/cacerts/localhost-9054-ca-orderer.pem
+2026/09/05 10:25:59 [INFO] Stored Issuer public key at E:\Blockchain\fabric-samples\test-network\organizations\ordererOrganizations\example.com\msp/IssuerPublicKey
+2026/09/05 10:25:59 [INFO] Stored Issuer revocation public key at E:\Blockchain\fabric-samples\test-network\organizations\ordererOrganizations\example.com\msp/IssuerRevocationPublicKey
+[0;34mRegistering orderer[0m
++ fabric-ca-client register --caname ca-orderer --id.name orderer --id.secret ordererpw --id.type orderer --tls.certfiles /e/Blockchain/fabric-samples/test-network/organizations/fabric-ca/ordererOrg/ca-cert.pem
+2026/09/05 10:25:59 [INFO] Configuration file location: E:\Blockchain\fabric-samples\test-network\organizations\ordererOrganizations\example.com\fabric-ca-client-config.yaml
+2026/09/05 10:25:59 [INFO] TLS Enabled
+2026/09/05 10:25:59 [INFO] TLS Enabled
+Password: ordererpw
+[0;34mGenerating the orderer MSP[0m
++ fabric-ca-client enroll -u https://orderer:ordererpw@localhost:9054 --caname ca-orderer -M /e/Blockchain/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer.example.com/msp --tls.certfiles /e/Blockchain/fabric-samples/test-network/organizations/fabric-ca/ordererOrg/ca-cert.pem
+2026/09/05 10:26:00 [INFO] TLS Enabled
+2026/09/05 10:26:00 [INFO] generating key: &{A:ecdsa S:256}
+2026/09/05 10:26:00 [INFO] encoded CSR
+2026/09/05 10:26:00 [INFO] Stored client certificate at E:/Blockchain/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer.example.com/msp/signcerts/cert.pem
+2026/09/05 10:26:00 [INFO] Stored root CA certificate at E:/Blockchain/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer.example.com/msp/cacerts/localhost-9054-ca-orderer.pem
+2026/09/05 10:26:00 [INFO] Stored Issuer public key at E:/Blockchain/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer.example.com/msp/IssuerPublicKey
+2026/09/05 10:26:00 [INFO] Stored Issuer revocation public key at E:/Blockchain/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer.example.com/msp/IssuerRevocationPublicKey
+[0;34mGenerating the orderer TLS certificates, use --csr.hosts to specify Subject Alternative Names[0m
++ fabric-ca-client enroll -u https://orderer:ordererpw@localhost:9054 --caname ca-orderer -M /e/Blockchain/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer.example.com/tls --enrollment.profile tls --csr.hosts orderer.example.com --csr.hosts localhost --tls.certfiles /e/Blockchain/fabric-samples/test-network/organizations/fabric-ca/ordererOrg/ca-cert.pem
+2026/09/05 10:26:00 [INFO] TLS Enabled
+2026/09/05 10:26:00 [INFO] generating key: &{A:ecdsa S:256}
+2026/09/05 10:26:00 [INFO] encoded CSR
+2026/09/05 10:26:00 [INFO] Stored client certificate at E:/Blockchain/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer.example.com/tls/signcerts/cert.pem
+2026/09/05 10:26:00 [INFO] Stored TLS root CA certificate at E:/Blockchain/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer.example.com/tls/tlscacerts/tls-localhost-9054-ca-orderer.pem
+2026/09/05 10:26:00 [INFO] Stored Issuer public key at E:/Blockchain/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer.example.com/tls/IssuerPublicKey
+2026/09/05 10:26:00 [INFO] Stored Issuer revocation public key at E:/Blockchain/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer.example.com/tls/IssuerRevocationPublicKey
+[0;34mRegistering orderer2[0m
++ fabric-ca-client register --caname ca-orderer --id.name orderer2 --id.secret orderer2pw --id.type orderer --tls.certfiles /e/Blockchain/fabric-samples/test-network/organizations/fabric-ca/ordererOrg/ca-cert.pem
+2026/09/05 10:26:00 [INFO] Configuration file location: E:\Blockchain\fabric-samples\test-network\organizations\ordererOrganizations\example.com\fabric-ca-client-config.yaml
+2026/09/05 10:26:00 [INFO] TLS Enabled
+2026/09/05 10:26:00 [INFO] TLS Enabled
+Password: orderer2pw
+[0;34mGenerating the orderer2 MSP[0m
++ fabric-ca-client enroll -u https://orderer2:orderer2pw@localhost:9054 --caname ca-orderer -M /e/Blockchain/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer2.example.com/msp --tls.certfiles /e/Blockchain/fabric-samples/test-network/organizations/fabric-ca/ordererOrg/ca-cert.pem
+2026/09/05 10:26:01 [INFO] TLS Enabled
+2026/09/05 10:26:01 [INFO] generating key: &{A:ecdsa S:256}
+2026/09/05 10:26:01 [INFO] encoded CSR
+2026/09/05 10:26:01 [INFO] Stored client certificate at E:/Blockchain/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer2.example.com/msp/signcerts/cert.pem
+2026/09/05 10:26:01 [INFO] Stored root CA certificate at E:/Blockchain/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer2.example.com/msp/cacerts/localhost-9054-ca-orderer.pem
+2026/09/05 10:26:01 [INFO] Stored Issuer public key at E:/Blockchain/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer2.example.com/msp/IssuerPublicKey
+2026/09/05 10:26:01 [INFO] Stored Issuer revocation public key at E:/Blockchain/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer2.example.com/msp/IssuerRevocationPublicKey
+[0;34mGenerating the orderer2 TLS certificates, use --csr.hosts to specify Subject Alternative Names[0m
++ fabric-ca-client enroll -u https://orderer2:orderer2pw@localhost:9054 --caname ca-orderer -M /e/Blockchain/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer2.example.com/tls --enrollment.profile tls --csr.hosts orderer2.example.com --csr.hosts localhost --tls.certfiles /e/Blockchain/fabric-samples/test-network/organizations/fabric-ca/ordererOrg/ca-cert.pem
+2026/09/05 10:26:01 [INFO] TLS Enabled
+2026/09/05 10:26:01 [INFO] generating key: &{A:ecdsa S:256}
+2026/09/05 10:26:01 [INFO] encoded CSR
+2026/09/05 10:26:01 [INFO] Stored client certificate at E:/Blockchain/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer2.example.com/tls/signcerts/cert.pem
+2026/09/05 10:26:01 [INFO] Stored TLS root CA certificate at E:/Blockchain/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer2.example.com/tls/tlscacerts/tls-localhost-9054-ca-orderer.pem
+2026/09/05 10:26:01 [INFO] Stored Issuer public key at E:/Blockchain/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer2.example.com/tls/IssuerPublicKey
+2026/09/05 10:26:01 [INFO] Stored Issuer revocation public key at E:/Blockchain/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer2.example.com/tls/IssuerRevocationPublicKey
+[0;34mRegistering orderer3[0m
++ fabric-ca-client register --caname ca-orderer --id.name orderer3 --id.secret orderer3pw --id.type orderer --tls.certfiles /e/Blockchain/fabric-samples/test-network/organizations/fabric-ca/ordererOrg/ca-cert.pem
+2026/09/05 10:26:02 [INFO] Configuration file location: E:\Blockchain\fabric-samples\test-network\organizations\ordererOrganizations\example.com\fabric-ca-client-config.yaml
+2026/09/05 10:26:02 [INFO] TLS Enabled
+2026/09/05 10:26:02 [INFO] TLS Enabled
+Password: orderer3pw
+[0;34mGenerating the orderer3 MSP[0m
++ fabric-ca-client enroll -u https://orderer3:orderer3pw@localhost:9054 --caname ca-orderer -M /e/Blockchain/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer3.example.com/msp --tls.certfiles /e/Blockchain/fabric-samples/test-network/organizations/fabric-ca/ordererOrg/ca-cert.pem
+2026/09/05 10:26:02 [INFO] TLS Enabled
+2026/09/05 10:26:02 [INFO] generating key: &{A:ecdsa S:256}
+2026/09/05 10:26:02 [INFO] encoded CSR
+2026/09/05 10:26:02 [INFO] Stored client certificate at E:/Blockchain/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer3.example.com/msp/signcerts/cert.pem
+2026/09/05 10:26:02 [INFO] Stored root CA certificate at E:/Blockchain/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer3.example.com/msp/cacerts/localhost-9054-ca-orderer.pem
+2026/09/05 10:26:02 [INFO] Stored Issuer public key at E:/Blockchain/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer3.example.com/msp/IssuerPublicKey
+2026/09/05 10:26:02 [INFO] Stored Issuer revocation public key at E:/Blockchain/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer3.example.com/msp/IssuerRevocationPublicKey
+[0;34mGenerating the orderer3 TLS certificates, use --csr.hosts to specify Subject Alternative Names[0m
++ fabric-ca-client enroll -u https://orderer3:orderer3pw@localhost:9054 --caname ca-orderer -M /e/Blockchain/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer3.example.com/tls --enrollment.profile tls --csr.hosts orderer3.example.com --csr.hosts localhost --tls.certfiles /e/Blockchain/fabric-samples/test-network/organizations/fabric-ca/ordererOrg/ca-cert.pem
+2026/09/05 10:26:02 [INFO] TLS Enabled
+2026/09/05 10:26:02 [INFO] generating key: &{A:ecdsa S:256}
+2026/09/05 10:26:02 [INFO] encoded CSR
+2026/09/05 10:26:03 [INFO] Stored client certificate at E:/Blockchain/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer3.example.com/tls/signcerts/cert.pem
+2026/09/05 10:26:03 [INFO] Stored TLS root CA certificate at E:/Blockchain/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer3.example.com/tls/tlscacerts/tls-localhost-9054-ca-orderer.pem
+2026/09/05 10:26:03 [INFO] Stored Issuer public key at E:/Blockchain/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer3.example.com/tls/IssuerPublicKey
+2026/09/05 10:26:03 [INFO] Stored Issuer revocation public key at E:/Blockchain/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer3.example.com/tls/IssuerRevocationPublicKey
+[0;34mRegistering orderer4[0m
++ fabric-ca-client register --caname ca-orderer --id.name orderer4 --id.secret orderer4pw --id.type orderer --tls.certfiles /e/Blockchain/fabric-samples/test-network/organizations/fabric-ca/ordererOrg/ca-cert.pem
+2026/09/05 10:26:03 [INFO] Configuration file location: E:\Blockchain\fabric-samples\test-network\organizations\ordererOrganizations\example.com\fabric-ca-client-config.yaml
+2026/09/05 10:26:03 [INFO] TLS Enabled
+2026/09/05 10:26:03 [INFO] TLS Enabled
+Password: orderer4pw
+[0;34mGenerating the orderer4 MSP[0m
++ fabric-ca-client enroll -u https://orderer4:orderer4pw@localhost:9054 --caname ca-orderer -M /e/Blockchain/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer4.example.com/msp --tls.certfiles /e/Blockchain/fabric-samples/test-network/organizations/fabric-ca/ordererOrg/ca-cert.pem
+2026/09/05 10:26:03 [INFO] TLS Enabled
+2026/09/05 10:26:03 [INFO] generating key: &{A:ecdsa S:256}
+2026/09/05 10:26:03 [INFO] encoded CSR
+2026/09/05 10:26:03 [INFO] Stored client certificate at E:/Blockchain/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer4.example.com/msp/signcerts/cert.pem
+2026/09/05 10:26:03 [INFO] Stored root CA certificate at E:/Blockchain/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer4.example.com/msp/cacerts/localhost-9054-ca-orderer.pem
+2026/09/05 10:26:03 [INFO] Stored Issuer public key at E:/Blockchain/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer4.example.com/msp/IssuerPublicKey
+2026/09/05 10:26:03 [INFO] Stored Issuer revocation public key at E:/Blockchain/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer4.example.com/msp/IssuerRevocationPublicKey
+[0;34mGenerating the orderer4 TLS certificates, use --csr.hosts to specify Subject Alternative Names[0m
++ fabric-ca-client enroll -u https://orderer4:orderer4pw@localhost:9054 --caname ca-orderer -M /e/Blockchain/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer4.example.com/tls --enrollment.profile tls --csr.hosts orderer4.example.com --csr.hosts localhost --tls.certfiles /e/Blockchain/fabric-samples/test-network/organizations/fabric-ca/ordererOrg/ca-cert.pem
+2026/09/05 10:26:04 [INFO] TLS Enabled
+2026/09/05 10:26:04 [INFO] generating key: &{A:ecdsa S:256}
+2026/09/05 10:26:04 [INFO] encoded CSR
+2026/09/05 10:26:04 [INFO] Stored client certificate at E:/Blockchain/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer4.example.com/tls/signcerts/cert.pem
+2026/09/05 10:26:04 [INFO] Stored TLS root CA certificate at E:/Blockchain/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer4.example.com/tls/tlscacerts/tls-localhost-9054-ca-orderer.pem
+2026/09/05 10:26:04 [INFO] Stored Issuer public key at E:/Blockchain/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer4.example.com/tls/IssuerPublicKey
+2026/09/05 10:26:04 [INFO] Stored Issuer revocation public key at E:/Blockchain/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer4.example.com/tls/IssuerRevocationPublicKey
+[0;34mRegistering the orderer admin[0m
++ fabric-ca-client register --caname ca-orderer --id.name ordererAdmin --id.secret ordererAdminpw --id.type admin --tls.certfiles /e/Blockchain/fabric-samples/test-network/organizations/fabric-ca/ordererOrg/ca-cert.pem
+2026/09/05 10:26:04 [INFO] Configuration file location: E:\Blockchain\fabric-samples\test-network\organizations\ordererOrganizations\example.com\fabric-ca-client-config.yaml
+2026/09/05 10:26:04 [INFO] TLS Enabled
+2026/09/05 10:26:04 [INFO] TLS Enabled
+Password: ordererAdminpw
+[0;34mGenerating the admin msp[0m
++ fabric-ca-client enroll -u https://ordererAdmin:ordererAdminpw@localhost:9054 --caname ca-orderer -M /e/Blockchain/fabric-samples/test-network/organizations/ordererOrganizations/example.com/users/Admin@example.com/msp --tls.certfiles /e/Blockchain/fabric-samples/test-network/organizations/fabric-ca/ordererOrg/ca-cert.pem
+2026/09/05 10:26:04 [INFO] TLS Enabled
+2026/09/05 10:26:04 [INFO] generating key: &{A:ecdsa S:256}
+2026/09/05 10:26:04 [INFO] encoded CSR
+2026/09/05 10:26:05 [INFO] Stored client certificate at E:/Blockchain/fabric-samples/test-network/organizations/ordererOrganizations/example.com/users/Admin@example.com/msp/signcerts/cert.pem
+2026/09/05 10:26:05 [INFO] Stored root CA certificate at E:/Blockchain/fabric-samples/test-network/organizations/ordererOrganizations/example.com/users/Admin@example.com/msp/cacerts/localhost-9054-ca-orderer.pem
+2026/09/05 10:26:05 [INFO] Stored Issuer public key at E:/Blockchain/fabric-samples/test-network/organizations/ordererOrganizations/example.com/users/Admin@example.com/msp/IssuerPublicKey
+2026/09/05 10:26:05 [INFO] Stored Issuer revocation public key at E:/Blockchain/fabric-samples/test-network/organizations/ordererOrganizations/example.com/users/Admin@example.com/msp/IssuerRevocationPublicKey
+[0;34mGenerating CCP files for Org1 and Org2[0m
+time="2026-09-05T10:26:05-07:00" level=warning msg="Found orphan containers (ca_org1, ca_org2, ca_orderer) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Container couchdb1 Creating 
+ Volume compose_peer0.org1.example.com Creating 
+ Volume compose_orderer.example.com Creating 
+ Volume compose_orderer.example.com Creating 
+ Volume compose_peer0.org2.example.com Creating 
+ Container couchdb0 Creating 
+ Volume compose_peer0.org2.example.com Creating 
+ Volume compose_peer0.org1.example.com Creating 
+ Volume compose_peer0.org2.example.com Created 
+ Volume compose_peer0.org2.example.com Created 
+ Volume compose_orderer.example.com Created 
+ Volume compose_orderer.example.com Created 
+ Container orderer.example.com Creating 
+ Volume compose_peer0.org1.example.com Created 
+ Volume compose_peer0.org1.example.com Created 
+ Container couchdb1 Created 
+ Container peer0.org2.example.com Creating 
+ service:peer0.org2.example.com:1 Error response from daemon: mkdir C:\Program Files\Git\var: Access is denied. 
+Error response from daemon: mkdir C:\Program Files\Git\var: Access is denied.
+CONTAINER ID   IMAGE                               COMMAND                  CREATED                  STATUS                       PORTS                                                                                          NAMES
+378677a699db   couchdb:3.4.2                       "tini -- /docker-ent…"   Less than a second ago   Created                                                                                                                     couchdb0
+9055a8b27aab   hyperledger/fabric-orderer:latest   "orderer"                Less than a second ago   Created                                                                                                                     orderer.example.com
+6f1ef283cdf7   couchdb:3.4.2                       "tini -- /docker-ent…"   Less than a second ago   Created                                                                                                                     couchdb1
+51bafd73ed15   hyperledger/fabric-ca:latest        "sh -c 'fabric-ca-se…"   17 seconds ago           Up 17 seconds                0.0.0.0:7054->7054/tcp, [::]:7054->7054/tcp, 0.0.0.0:17054->17054/tcp, [::]:17054->17054/tcp   ca_org1
+692a4ab2d23f   hyperledger/fabric-ca:latest        "sh -c 'fabric-ca-se…"   17 seconds ago           Up 17 seconds                0.0.0.0:8054->8054/tcp, [::]:8054->8054/tcp, 0.0.0.0:18054->18054/tcp, [::]:18054->18054/tcp   ca_org2
+253da206eb95   hyperledger/fabric-ca:latest        "sh -c 'fabric-ca-se…"   17 seconds ago           Up 17 seconds                0.0.0.0:9054->9054/tcp, [::]:9054->9054/tcp, 0.0.0.0:19054->19054/tcp, [::]:19054->19054/tcp   ca_orderer
+9aec62bbae72   ehr-system/api:1.0.0                "docker-entrypoint.s…"   31 minutes ago           Up 31 minutes (healthy)      0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp                                                    ehr-api-preview
+1767d752b68b   couchdb:3.4.2                       "tini -- /docker-ent…"   About an hour ago        Up About an hour (healthy)   0.0.0.0:6984->5984/tcp, [::]:6984->5984/tcp                                                    ehr-couchdb
+[0;34mUsing docker and docker-compose[0m
+[0;34mGenerating channel genesis block 'mychannel.block'[0m
+[0;34mUsing organization 1[0m
+/e/Blockchain/fabric-samples/bin/configtxgen
++ '[' 0 -eq 1 ']'
++ configtxgen -profile ChannelUsingRaft -outputBlock ./channel-artifacts/mychannel.block -channelID mychannel
+[34m2026-09-05 10:26:06.903 PDT 0001 INFO[0m [common.tools.configtxgen] [34;1mmain[0m -> Loading configuration
+[34m2026-09-05 10:26:06.908 PDT 0002 INFO[0m [common.tools.configtxgen.localconfig] [34;1mcompleteInitialization[0m -> orderer type: etcdraft
+[34m2026-09-05 10:26:06.909 PDT 0003 INFO[0m [common.tools.configtxgen.localconfig] [34;1mcompleteInitialization[0m -> Orderer.EtcdRaft.Options unset, setting to tick_interval:"500ms" election_tick:10 heartbeat_tick:1 max_inflight_blocks:5 snapshot_interval_size:16777216 
+[34m2026-09-05 10:26:06.909 PDT 0004 INFO[0m [common.tools.configtxgen.localconfig] [34;1mLoad[0m -> Loaded configuration: E:\Blockchain\fabric-samples\test-network\configtx\configtx.yaml
+[34m2026-09-05 10:26:06.914 PDT 0005 INFO[0m [common.tools.configtxgen] [34;1mdoOutputBlock[0m -> Generating genesis block
+[34m2026-09-05 10:26:06.914 PDT 0006 INFO[0m [common.tools.configtxgen] [34;1mdoOutputBlock[0m -> Creating application channel genesis block
+[34m2026-09-05 10:26:06.914 PDT 0007 INFO[0m [common.tools.configtxgen] [34;1mdoOutputBlock[0m -> Writing genesis block
++ res=0
+[0;34mCreating channel mychannel[0m
+[0;34mAdding orderers[0m
++ . scripts/orderer.sh mychannel
++ '[' 0 -eq 1 ']'
++ res=0
+Error: Post "https://localhost:7053/participation/v1/channels": dial tcp [::1]:7053: connectex: No connection could be made because the target machine actively refused it.
+
+[0;32mChannel 'mychannel' created[0m
+[0;34mJoining org1 peer to the channel...[0m
+[0;34mUsing organization 1[0m
++ peer channel join -b ./channel-artifacts/mychannel.block
++ res=1
++ peer channel join -b ./channel-artifacts/mychannel.block
++ res=1
++ peer channel join -b ./channel-artifacts/mychannel.block
++ res=1
++ peer channel join -b ./channel-artifacts/mychannel.block
++ res=1
+Error: error getting endorser client for channel: endorser client failed to connect to localhost:7051: failed to create new connection: connection error: desc = "transport: error while dialing: dial tcp [::1]:7051: connectex: No connection could be made because the target machine actively refused it."
+[0;31mAfter 5 attempts, peer0.org1 has failed to join channel 'mychannel' [0m

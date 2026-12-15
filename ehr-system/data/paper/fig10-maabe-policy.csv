@@ -1,0 +1,9 @@
+# Fig. 10 - MA-ABE encryption and decryption vs access policy
+# NOT MEASURED ON THIS SYSTEM - transcribed for comparison from:
+# Guo, Li, Nejad and Shen, "A Hybrid Blockchain-Edge Architecture for Electronic Health
+# Record Management with Attribute-based Cryptographic Mechanisms", IEEE TNSM 2022.
+# Exact values, quoted in Section VII-A.
+access_policy,encryption_ms,decryption_ms
+Doctor or Nurse,10,12
+Floor in (2-5),32,39
+Combined,34,43

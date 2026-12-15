@@ -1,0 +1,101 @@
+# The application's own containers.
+#
+# Two ways to run, sharing one file:
+#
+#   Database only, API on the host (npm start):
+#       docker compose -f docker/compose.yaml up -d
+#
+#   Everything in Docker:
+#       docker compose -f docker/compose.yaml --profile api up -d --build
+#
+# The API service joins fabric_test, the network test-network creates, so it reaches the
+# peers and CAs by container name. That network must therefore exist first -- run
+# `bash scripts/start-network.sh` before starting the api profile.
+#
+# IPFS stays on the host. The daemon is reached at host.docker.internal, while the gateway
+# URL the UI renders stays 127.0.0.1:8080 because that link is opened by the browser on
+# the host, not by anything inside the container.
+
+name: ehr-system
+
+services:
+    ehr-couchdb:
+        container_name: ehr-couchdb
+        image: couchdb:3.4.2
+        labels:
+            service: ehr-system
+        environment:
+            - COUCHDB_USER=admin
+            - COUCHDB_PASSWORD=adminpw
+        ports:
+            # 6984 on the host, to stay clear of couchdb0 (5984) and couchdb1 (7984),
+            # which back the peers' world state and belong to Fabric alone.
+            - '6984:5984'
+        volumes:
+            - ehr_couchdb_data:/opt/couchdb/data
+        networks:
+            - ehr
+        healthcheck:
+            test: ['CMD', 'curl', '-f', 'http://127.0.0.1:5984/_up']
+            interval: 10s
+            timeout: 5s
+            retries: 6
+
+    ehr-api:
+        container_name: ehr-api
+        profiles: [api]
+        build:
+            context: ..
+            dockerfile: docker/Dockerfile
+        image: ehr-system/api:1.0.0
+        labels:
+            service: ehr-system
+        depends_on:
+            ehr-couchdb:
+                condition: service_healthy
+        environment:
+            - PORT=3000
+            - CHANNEL_NAME=${CHANNEL_NAME:-mychannel}
+            - CHAINCODE_NAME=${CHAINCODE_NAME:-ehr}
+
+            # Peers and CAs by container name on the fabric_test network. The generated
+            # connection profile says https://localhost:7054, which inside a container
+            # would point at the container itself, so the CA URLs are overridden here.
+            - ORG1_PEER_ENDPOINT=peer0.org1.example.com:7051
+            - ORG2_PEER_ENDPOINT=peer0.org2.example.com:9051
+            - ORG1_CA_URL=https://ca_org1:7054
+            - ORG2_CA_URL=https://ca_org2:8054
+            - ORGANIZATIONS_PATH=/fabric/organizations
+
+            - COUCHDB_URL=http://admin:adminpw@ehr-couchdb:5984
+
+            # The daemon runs on the host; the gateway link is for the host's browser.
+            - IPFS_API_URL=http://host.docker.internal:5001/api/v0
+            - IPFS_GATEWAY_URL=http://127.0.0.1:8080/ipfs
+        ports:
+            - '3000:3000'
+        volumes:
+            # Read-only: the API reads certificates and connection profiles, never writes.
+            - ../../test-network/organizations:/fabric/organizations:ro
+            - ehr_wallet:/app/wallet
+            - ehr_results:/app/results
+        extra_hosts:
+            # Needed on Linux; Docker Desktop provides this name already.
+            - 'host.docker.internal:host-gateway'
+        networks:
+            - ehr
+            - fabric_test
+        restart: unless-stopped
+
+networks:
+    ehr:
+        name: ehr_system
+    fabric_test:
+        # Created by test-network; start the network before the api profile.
+        name: fabric_test
+        external: true
+
+volumes:
+    ehr_couchdb_data:
+    ehr_wallet:
+    ehr_results:

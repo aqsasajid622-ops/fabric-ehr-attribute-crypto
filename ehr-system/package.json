@@ -1,0 +1,34 @@
+{
+    "name": "ehr-system",
+    "version": "1.0.0",
+    "private": true,
+    "type": "module",
+    "description": "Blockchain-based EHR system: MA-ABE encryption, IPFS off-chain storage, ABSA authentication and Paillier homomorphic computation over Hyperledger Fabric",
+    "engines": {
+        "node": ">=20"
+    },
+    "workspaces": [
+        "crypto",
+        "api"
+    ],
+    "scripts": {
+        "start": "npm start --workspace @ehr/api",
+        "dev": "npm run dev --workspace @ehr/api",
+        "init": "node scripts/init-authorities.js",
+        "demo": "node scripts/demo.js",
+        "bench": "node scripts/benchmark.js --all",
+        "dataset": "node scripts/make-dataset.js",
+        "figures": "node scripts/make-paper-figures.js",
+        "dataset:csv": "node scripts/make-dataset-csv.js",
+        "dataset:load": "node scripts/load-dataset.js",
+        "network": "bash scripts/start-network.sh",
+        "network:down": "bash scripts/start-network.sh down",
+        "deploy": "bash scripts/deploy-chaincode.sh",
+        "db": "docker compose -f docker/compose.yaml up -d",
+        "docker": "docker compose -f docker/compose.yaml --profile api up -d --build",
+        "docker:logs": "docker compose -f docker/compose.yaml logs -f ehr-api",
+        "docker:down": "docker compose -f docker/compose.yaml --profile api down",
+        "test": "npm test --workspace @ehr/crypto"
+    },
+    "license": "Apache-2.0"
+}

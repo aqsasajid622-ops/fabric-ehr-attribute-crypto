@@ -1,0 +1,11 @@
+# NOT MEASURED ON THIS SYSTEM. Figures read from Guo et al., "A Hybrid
+# Blockchain-Edge Architecture for Electronic Health Record Management with
+# Attribute-based Cryptographic Mechanisms", Fig. 20 (values in seconds there
+# are converted to ms; the non-ABSA series are read off a log-scale plot and are
+# therefore approximate). Included so the flat-versus-linear shape can be
+# compared against absa-verification.csv, which IS measured here.
+signatures,absa_ms,abms_ms,shdpcpc_abe_ms
+10,508,7,14
+100,508,36,72
+1000,508,700,800
+10000,508,2400,6500

@@ -1,0 +1,9 @@
+# Fig. 17 - Minimum, average and maximum latency at 30 tps
+# NOT MEASURED ON THIS SYSTEM - transcribed for comparison from:
+# Guo, Li, Nejad and Shen, "A Hybrid Blockchain-Edge Architecture for Electronic Health
+# Record Management with Attribute-based Cryptographic Mechanisms", IEEE TNSM 2022.
+# APPROXIMATE, read off the bar chart.
+endorsement_policy,minimum_s,average_s,maximum_s
+1-of-any,0.22,0.49,0.8
+2-of-any,0.95,1.57,2.34
+3-of-any,1.27,2.58,3.51

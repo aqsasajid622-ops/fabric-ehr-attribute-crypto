@@ -1,0 +1,15 @@
+# Fig. 14 - Transaction throughput vs send rate, by endorsement policy
+# NOT MEASURED ON THIS SYSTEM - transcribed for comparison from:
+# Guo, Li, Nejad and Shen, "A Hybrid Blockchain-Edge Architecture for Electronic Health
+# Record Management with Attribute-based Cryptographic Mechanisms", IEEE TNSM 2022.
+# Plateau values are exact (27 / 17 / 13 tps above 30 tps, Section VII-D). The
+# ramp below 30 tps is approximate, read off the plot.
+send_rate_tps,one_of_any_tps,two_of_any_tps,three_of_any_tps
+5,5.8,5.4,4.8
+10,10.8,8.6,6.9
+15,16.4,11.2,8.9
+20,21.3,13.1,10.4
+25,25.2,15.3,11.6
+30,28.2,17,13
+35,28.3,17.1,13
+40,28.3,17,13
